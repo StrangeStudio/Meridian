@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Meridian Wealth — Private Financial Advisory</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy:      #0A1628;
+    --navy-mid:  #0F2040;
+    --navy-light:#1A3050;
+    --gold:      #C9A84C;
+    --gold-light:#E2C878;
+    --gold-dim:  rgba(201,168,76,0.15);
+    --cream:     #F7F4EF;
+    --cream-dark:#EDE8E0;
+    --slate:     #4A5568;
+    --steel:     #8896A8;
+    --white:     #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 64px;
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+  }
+  .logo {
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .logo-word {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem; font-weight: 600; letter-spacing: 0.04em;
+    color: var(--cream);
+  }
+  .logo-divider {
+    width: 1px; height: 18px; background: var(--gold); opacity: 0.5;
+  }
+  .logo-sub {
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold); line-height: 1;
+  }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--steel);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+  .nav-cta {
+    background: transparent; color: var(--gold);
+    border: 1px solid var(--gold); padding: 10px 28px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+    font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--navy); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 64px 80px;
+    gap: 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .hero-kicker-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+  }
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+    font-weight: 600; line-height: 1.12;
+    letter-spacing: -0.01em; color: var(--cream);
+    margin-bottom: 28px;
+  }
+  .hero-headline em {
+    font-style: italic; color: var(--gold-light);
+  }
+  .hero-body {
+    font-size: 1.05rem; font-weight: 300; line-height: 1.8;
+    color: var(--steel); max-width: 480px; margin-bottom: 44px;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; }
+  .btn-gold {
+    background: var(--gold); color: var(--navy);
+    padding: 15px 36px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-text {
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+    font-weight: 500; color: var(--steel);
+    display: flex; align-items: center; gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-text:hover { color: var(--cream); }
+  .btn-text::after { content: '→'; transition: transform 0.2s; }
+  .btn-text:hover::after { transform: translateX(4px); }
+
+  /* Hero Chart */
+  .hero-chart-wrap {
+    position: relative;
+    background: var(--navy-mid);
+    border: 1px solid rgba(201,168,76,0.18);
+    padding: 28px;
+  }
+  .chart-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 8px;
+  }
+  .chart-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--steel);
+  }
+  .chart-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 600; color: var(--cream);
+    letter-spacing: -0.01em;
+  }
+  .chart-change {
+    font-size: 0.82rem; font-weight: 600;
+    color: #4ADE80; margin-top: 2px; text-align: right;
+  }
+  canvas#heroChart {
+    width: 100% !important; display: block;
+  }
+  .chart-chips {
+    display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap;
+  }
+  .chip {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 5px 14px;
+    border: 1px solid rgba(201,168,76,0.25); color: var(--steel);
+    cursor: pointer; transition: border-color 0.2s, color 0.2s;
+  }
+  .chip.active { border-color: var(--gold); color: var(--gold); }
+  .chip:hover:not(.active) { border-color: rgba(201,168,76,0.5); color: var(--cream); }
+
+  /* ── TICKER STRIP ── */
+  .ticker {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    padding: 14px 0; overflow: hidden;
+  }
+  .ticker-track {
+    display: flex; gap: 60px;
+    animation: ticker 28s linear infinite;
+    width: max-content;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ticker-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.78rem; font-weight: 500; white-space: nowrap; flex-shrink: 0;
+  }
+  .ticker-sym { color: var(--cream); letter-spacing: 0.06em; }
+  .ticker-price { color: var(--steel); }
+  .ticker-up { color: #4ADE80; }
+  .ticker-dn { color: #F87171; }
+
+  /* ── SERVICES ── */
+  .services {
+    background: var(--cream);
+    padding: 110px 64px;
+    color: var(--navy);
+  }
+  .services .eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  }
+  .services .eyebrow::before {
+    content: ''; width: 24px; height: 1px; background: var(--gold); display: inline-block;
+  }
+  .services .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-weight: 600; line-height: 1.1; color: var(--navy);
+    margin-bottom: 16px;
+  }
+  .services .section-title em { font-style: italic; }
+  .services .section-body {
+    color: var(--slate); font-size: 1rem; line-height: 1.75;
+    max-width: 500px; margin-bottom: 64px;
+  }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .service-card {
+    background: var(--cream-dark);
+    padding: 44px 36px;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: var(--navy); }
+  .service-card:hover .service-icon { color: var(--gold); }
+  .service-card:hover .service-name { color: var(--cream); }
+  .service-card:hover .service-desc { color: var(--steel); }
+  .service-card:hover .service-link { color: var(--gold); opacity: 1; }
+  .service-icon {
+    font-size: 1.8rem; margin-bottom: 20px; display: block;
+    color: var(--navy); transition: color 0.3s;
+  }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 600; color: var(--navy);
+    margin-bottom: 12px; transition: color 0.3s;
+    line-height: 1.2;
+  }
+  .service-desc {
+    font-size: 0.9rem; color: var(--slate); line-height: 1.75;
+    transition: color 0.3s; margin-bottom: 24px;
+  }
+  .service-link {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold);
+    opacity: 0; transition: opacity 0.3s;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* ── ABOUT / PHILOSOPHY ── */
+  .philosophy {
+    background: var(--navy);
+    padding: 110px 64px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .philosophy-img {
+    position: relative;
+  }
+  .philosophy-img img {
+    width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block;
+    filter: brightness(0.85) saturate(0.7);
+  }
+  .philosophy-badge {
+    position: absolute; bottom: -24px; right: -24px;
+    width: 140px; height: 140px;
+    background: var(--gold);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem; font-weight: 700; color: var(--navy); line-height: 1;
+  }
+  .badge-label {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--navy-mid); text-align: center;
+    line-height: 1.3;
+  }
+  .philosophy-text .eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  }
+  .philosophy-text .eyebrow::before {
+    content: ''; width: 24px; height: 1px; background: var(--gold); display: inline-block;
+  }
+  .philosophy-text .title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 600; color: var(--cream);
+    line-height: 1.15; margin-bottom: 24px;
+  }
+  .philosophy-text .title em { font-style: italic; color: var(--gold-light); }
+  .philosophy-text p {
+    font-size: 0.95rem; color: var(--steel); line-height: 1.8; margin-bottom: 16px;
+  }
+  .divider-gold {
+    width: 40px; height: 1px; background: var(--gold);
+    margin: 28px 0;
+  }
+  .philosophy-metrics {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 36px;
+  }
+  .metric { border-left: 2px solid var(--gold); padding-left: 16px; }
+  .metric-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 600; color: var(--cream); line-height: 1;
+  }
+  .metric-lbl {
+    font-size: 0.78rem; color: var(--steel); margin-top: 4px;
+  }
+
+  /* ── PROCESS ── */
+  .process {
+    background: var(--cream); padding: 110px 64px;
+  }
+  .process .eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  }
+  .process .eyebrow::before {
+    content: ''; width: 24px; height: 1px; background: var(--gold); display: inline-block;
+  }
+  .process .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    color: var(--navy); margin-bottom: 64px; font-weight: 600; line-height: 1.1;
+  }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 28px; left: 14%;
+    right: 14%; height: 1px; background: var(--gold); opacity: 0.3;
+  }
+  .process-step { padding: 0 24px; text-align: center; }
+  .step-num {
+    width: 56px; height: 56px; border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--gold);
+    background: var(--cream); position: relative; z-index: 1;
+  }
+  .step-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 600; color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .step-desc {
+    font-size: 0.88rem; color: var(--slate); line-height: 1.7;
+  }
+
+  /* ── TEAM ── */
+  .team { background: var(--navy); padding: 110px 64px; }
+  .team .eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  }
+  .team .eyebrow::before {
+    content: ''; width: 24px; height: 1px; background: var(--gold); display: inline-block;
+  }
+  .team .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 600;
+    color: var(--cream); margin-bottom: 60px; line-height: 1.1;
+  }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  }
+  .team-card { position: relative; overflow: hidden; }
+  .team-card img {
+    width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    display: block; filter: saturate(0.4) brightness(0.75);
+    transition: filter 0.4s, transform 0.4s;
+  }
+  .team-card:hover img { filter: saturate(0.6) brightness(0.6); transform: scale(1.03); }
+  .team-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 28px 24px;
+    background: linear-gradient(to top, rgba(10,22,40,0.95) 60%, transparent);
+  }
+  .team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 600; color: var(--cream);
+  }
+  .team-role {
+    font-size: 0.75rem; color: var(--gold); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-top: 4px;
+  }
+  .team-card:hover .team-bio {
+    max-height: 60px; opacity: 1;
+  }
+  .team-bio {
+    font-size: 0.82rem; color: var(--steel); line-height: 1.6;
+    max-height: 0; opacity: 0; overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+    margin-top: 8px;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--cream-dark); padding: 110px 64px; }
+  .testimonials .eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold);
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  }
+  .testimonials .eyebrow::before {
+    content: ''; width: 24px; height: 1px; background: var(--gold); display: inline-block;
+  }
+  .testimonials .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 600;
+    color: var(--navy); margin-bottom: 60px; line-height: 1.1;
+  }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .testi-card {
+    background: var(--white);
+    padding: 40px 36px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: var(--gold); }
+  .testi-quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; color: var(--gold); line-height: 0.6;
+    margin-bottom: 20px; display: block;
+  }
+  .testi-body {
+    font-size: 0.95rem; color: var(--slate); line-height: 1.8;
+    font-style: italic; margin-bottom: 28px;
+  }
+  .testi-author { display: flex; flex-direction: column; gap: 3px; }
+  .testi-name { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+  .testi-detail { font-size: 0.78rem; color: var(--gold); letter-spacing: 0.06em; }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: var(--navy-mid);
+    padding: 100px 64px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 600;
+    color: var(--cream); line-height: 1.12;
+  }
+  .cta-title em { font-style: italic; color: var(--gold-light); }
+  .cta-right p {
+    font-size: 1rem; color: var(--steel); line-height: 1.8; margin-bottom: 36px;
+  }
+  .cta-form { display: flex; flex-direction: column; gap: 14px; }
+  .cta-form input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 14px 18px;
+    color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .cta-form input::placeholder { color: var(--steel); }
+  .cta-form input:focus { border-color: var(--gold); }
+  .cta-form button {
+    background: var(--gold); color: var(--navy);
+    padding: 15px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .cta-form button:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050D1A;
+    padding: 64px 64px 32px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 28px;
+  }
+  .footer-brand p {
+    color: var(--steel); font-size: 0.88rem; line-height: 1.75;
+    margin-top: 16px; max-width: 280px;
+  }
+  .footer-col h4 {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: rgba(240,237,232,0.5);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a {
+    text-decoration: none; color: var(--steel); font-size: 0.88rem; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { color: rgba(136,150,168,0.5); font-size: 0.78rem; }
+  .footer-disclaimer {
+    font-size: 0.72rem; color: rgba(136,150,168,0.4);
+    max-width: 500px; text-align: right; line-height: 1.6;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-chart-wrap { margin-top: 0; }
+    .services, .philosophy, .process, .team, .testimonials, .cta-section { padding: 70px 24px; }
+    .services-grid, .team-grid, .testi-grid { grid-template-columns: 1fr; gap: 16px; }
+    .philosophy { grid-template-columns: 1fr; }
+    .philosophy-badge { bottom: -16px; right: 16px; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .process-steps::before { display: none; }
+    .cta-section { grid-template-columns: 1fr; }
+    footer { padding: 48px 24px 28px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .footer-disclaimer { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <span class="logo-word">Meridian</span>
+    <div class="logo-divider"></div>
+    <span class="logo-sub">Wealth Advisory</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#philosophy">About</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#team">Team</a></li>
+  </ul>
+  <button class="nav-cta">Schedule a Call</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-kicker"><div class="hero-kicker-dot"></div> Private Wealth Management</div>
+    <h1 class="hero-headline">
+      Grow wealth with<br>
+      <em>clarity,</em> strategy<br>
+      and precision.
+    </h1>
+    <p class="hero-body">
+      Meridian advises high-net-worth individuals and families on building, protecting and transferring wealth across generations — with complete transparency and a fiduciary commitment.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-gold">Schedule a Consultation</button>
+      <button class="btn-text">View Our Approach</button>
+    </div>
+  </div>
+
+  <div class="hero-chart-wrap reveal">
+    <div class="chart-header">
+      <div>
+        <div class="chart-label">Model Portfolio Performance</div>
+        <div class="chart-value">$1,284,560</div>
+      </div>
+      <div>
+        <div class="chart-change">▲ +18.4% YTD</div>
+      </div>
+    </div>
+    <canvas id="heroChart" height="180"></canvas>
+    <div class="chart-chips">
+      <div class="chip active">1Y</div>
+      <div class="chip">3Y</div>
+      <div class="chip">5Y</div>
+      <div class="chip">All</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="eyebrow">What We Do</div>
+  <h2 class="section-title">Comprehensive<br><em>financial services</em></h2>
+  <p class="section-body">
+    Whether you're building your first portfolio or managing a multi-generational estate, our advisors craft a strategy that fits your life — not a template.
+  </p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">◈</span>
+      <div class="service-name">Wealth Management</div>
+      <p class="service-desc">Holistic portfolio construction aligned with your risk profile, time horizon and life goals.</p>
+      <div class="service-link">Learn more →</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">◎</span>
+      <div class="service-name">Retirement Planning</div>
+      <p class="service-desc">Structured income strategies, tax-efficient drawdown plans and legacy preservation for life after work.</p>
+      <div class="service-link">Learn more →</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">◇</span>
+      <div class="service-name">Tax Optimization</div>
+      <p class="service-desc">Coordinated tax planning across investments, real estate and business interests to keep more of what you earn.</p>
+      <div class="service-link">Learn more →</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">△</span>
+      <div class="service-name">Estate Planning</div>
+      <p class="service-desc">Wills, trusts and generational transfer strategies designed to pass wealth on your terms.</p>
+      <div class="service-link">Learn more →</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">○</span>
+      <div class="service-name">Investment Advisory</div>
+      <p class="service-desc">Active and passive strategies across equities, fixed income, alternatives and private markets.</p>
+      <div class="service-link">Learn more →</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">□</span>
+      <div class="service-name">Business Transition</div>
+      <p class="service-desc">Exit planning, liquidity events and business succession with full financial coordination.</p>
+      <div class="service-link">Learn more →</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div class="philosophy-img reveal">
+    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80" alt="Advisory meeting"/>
+    <div class="philosophy-badge">
+      <div class="badge-num">22</div>
+      <div class="badge-label">Years of<br>excellence</div>
+    </div>
+  </div>
+  <div class="philosophy-text reveal">
+    <div class="eyebrow">Our Philosophy</div>
+    <h2 class="title">Wealth is built on<br><em>trust</em>, not just returns.</h2>
+    <p>We operate as a fee-only fiduciary — meaning we are legally obligated to put your interests first, always. No commissions. No conflicts. Just advice that is unconditionally in your favor.</p>
+    <p>Our approach combines institutional-grade research with the personal relationship of a private advisor. We don't manage hundreds of clients — we manage yours, with full attention.</p>
+    <div class="divider-gold"></div>
+    <div class="philosophy-metrics">
+      <div class="metric">
+        <div class="metric-val">$2.8B</div>
+        <div class="metric-lbl">Assets under management</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">340+</div>
+        <div class="metric-lbl">Families advised</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">97%</div>
+        <div class="metric-lbl">Client retention rate</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">Fee-only</div>
+        <div class="metric-lbl">Fiduciary, zero commissions</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="eyebrow">How It Works</div>
+  <h2 class="section-title">A clear path from<br>first call to full clarity.</h2>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">I</div>
+      <div class="step-name">Discovery Call</div>
+      <p class="step-desc">A no-obligation conversation to understand your goals, current situation and what success looks like for you.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">II</div>
+      <div class="step-name">Financial Audit</div>
+      <p class="step-desc">We review your assets, liabilities, tax position and risk exposure to build a complete picture.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">III</div>
+      <div class="step-name">Strategy Delivery</div>
+      <p class="step-desc">A written financial plan with clear recommendations, projected outcomes and implementation steps.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">IV</div>
+      <div class="step-name">Ongoing Advisory</div>
+      <p class="step-desc">Quarterly reviews, proactive outreach and real-time availability. We grow alongside you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="eyebrow">Our Advisors</div>
+  <h2 class="section-title">Experience you can<br>trust completely.</h2>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80" alt="Advisor"/>
+      <div class="team-info">
+        <div class="team-name">Richard Langford</div>
+        <div class="team-role">Founder & Chief Advisor</div>
+        <div class="team-bio">Former Goldman Sachs MD with 22 years in private wealth. CFA Charterholder. Specializes in multi-generational estate strategy.</div>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Advisor"/>
+      <div class="team-info">
+        <div class="team-name">Priya Mehta</div>
+        <div class="team-role">Director, Tax Strategy</div>
+        <div class="team-bio">Former Big 4 partner specializing in high-net-worth tax optimization and cross-border financial planning.</div>
+      </div>
+    </div>
+    <div class="team-card reveal">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Advisor"/>
+      <div class="team-info">
+        <div class="team-name">Marcus Webb</div>
+        <div class="team-role">Portfolio Strategist</div>
+        <div class="team-bio">15 years managing alternative and private equity allocations. MBA from Wharton. Focuses on growth-stage capital deployment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="eyebrow">Client Perspectives</div>
+  <h2 class="section-title">Words from those<br>we've served.</h2>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <span class="testi-quote-mark">"</span>
+      <p class="testi-body">Meridian restructured our entire family estate plan and reduced our tax burden by 31% in the first year. Their advice is considered, clear and genuinely in our interest.</p>
+      <div class="testi-author">
+        <div class="testi-name">Thomas & Carol Ashworth</div>
+        <div class="testi-detail">Estate Planning Client · Since 2017</div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <span class="testi-quote-mark">"</span>
+      <p class="testi-body">After selling my company, I had no idea what to do with the liquidity event. Richard sat with me for hours until we had a plan I was actually excited about. World-class service.</p>
+      <div class="testi-author">
+        <div class="testi-name">Nadia Okonkwo</div>
+        <div class="testi-detail">Business Transition Client · Since 2020</div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <span class="testi-quote-mark">"</span>
+      <p class="testi-body">I've worked with three advisors before Meridian. None of them could explain what they were doing with my money. Here, every decision is transparent and well-reasoned. I finally feel secure.</p>
+      <div class="testi-author">
+        <div class="testi-name">Dr. James Osei</div>
+        <div class="testi-detail">Wealth Management Client · Since 2019</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="reveal">
+    <h2 class="cta-title">Ready to take<br>control of your<br><em>financial future?</em></h2>
+  </div>
+  <div class="cta-right reveal">
+    <p>Book a free, no-obligation 30-minute call with one of our senior advisors. No sales pitch — just an honest conversation about where you are and where you want to be.</p>
+    <div class="cta-form">
+      <input type="text" placeholder="Your full name"/>
+      <input type="email" placeholder="Email address"/>
+      <input type="tel" placeholder="Phone number (optional)"/>
+      <button>Request My Free Consultation</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+        <span class="logo-word">Meridian</span>
+        <div class="logo-divider"></div>
+        <span class="logo-sub">Wealth Advisory</span>
+      </div>
+      <p>Private wealth management for individuals and families who expect more from their financial advisor.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Wealth Management</a></li>
+        <li><a href="#">Retirement Planning</a></li>
+        <li><a href="#">Tax Optimization</a></li>
+        <li><a href="#">Estate Planning</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Insights</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Form ADV</a></li>
+        <li><a href="#">Disclosures</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Meridian Wealth Advisory LLC. All rights reserved.</span>
+    <p class="footer-disclaimer">Investment advisory services are provided for informational purposes only. Past performance does not guarantee future results. All investments involve risk.</p>
+  </div>
+</footer>
+
+<script>
+// ── CHART ──
+(function() {
+  const canvas = document.getElementById('heroChart');
+  const ctx = canvas.getContext('2d');
+  const DPR = window.devicePixelRatio || 1;
+  const W = canvas.parentElement.clientWidth - 56;
+  const H = 180;
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.scale(DPR, DPR);
+
+  // Generate smooth upward curve data
+  function genData(points) {
+    const d = [];
+    let v = 800000;
+    for (let i = 0; i < points; i++) {
+      v += (Math.random() - 0.34) * 28000;
+      v = Math.max(700000, v);
+      d.push(v);
+    }
+    d[d.length - 1] = 1284560;
+    return d;
+  }
+
+  let data = genData(60);
+  let progress = 0;
+
+  function ease(t) { return t < 0.5 ? 2*t*t : -1+(4-2*t)*t; }
+
+  function draw(prog) {
+    ctx.clearRect(0, 0, W, H);
+    const pad = { t: 10, b: 24, l: 8, r: 8 };
+    const cw = W - pad.l - pad.r;
+    const ch = H - pad.t - pad.b;
+    const n = Math.max(2, Math.floor(prog * data.length));
+    const slice = data.slice(0, n);
+    const minV = Math.min(...slice) * 0.98;
+    const maxV = Math.max(...slice) * 1.01;
+    const sx = i => pad.l + (i / (data.length - 1)) * cw;
+    const sy = v => pad.t + ch - ((v - minV) / (maxV - minV)) * ch;
+
+    // Grid lines
+    ctx.strokeStyle = 'rgba(201,168,76,0.08)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+      const y = pad.t + (i / 4) * ch;
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + cw, y); ctx.stroke();
+    }
+
+    // Gradient fill
+    const grad = ctx.createLinearGradient(0, pad.t, 0, H - pad.b);
+    grad.addColorStop(0, 'rgba(201,168,76,0.22)');
+    grad.addColorStop(1, 'rgba(201,168,76,0)');
+    ctx.beginPath();
+    ctx.moveTo(sx(0), sy(slice[0]));
+    for (let i = 1; i < slice.length; i++) {
+      const xc = (sx(i-1) + sx(i)) / 2;
+      const yc = (sy(slice[i-1]) + sy(slice[i])) / 2;
+      ctx.quadraticCurveTo(sx(i-1), sy(slice[i-1]), xc, yc);
+    }
+    ctx.lineTo(sx(slice.length - 1), H - pad.b);
+    ctx.lineTo(sx(0), H - pad.b);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // Line
+    ctx.beginPath();
+    ctx.moveTo(sx(0), sy(slice[0]));
+    for (let i = 1; i < slice.length; i++) {
+      const xc = (sx(i-1) + sx(i)) / 2;
+      const yc = (sy(slice[i-1]) + sy(slice[i])) / 2;
+      ctx.quadraticCurveTo(sx(i-1), sy(slice[i-1]), xc, yc);
+    }
+    ctx.strokeStyle = '#C9A84C';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Endpoint dot
+    if (slice.length > 1) {
+      const lx = sx(slice.length - 1), ly = sy(slice[slice.length - 1]);
+      ctx.beginPath(); ctx.arc(lx, ly, 4, 0, Math.PI * 2);
+      ctx.fillStyle = '#C9A84C'; ctx.fill();
+      ctx.beginPath(); ctx.arc(lx, ly, 8, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(201,168,76,0.2)'; ctx.fill();
+    }
+  }
+
+  let start = null;
+  const dur = 1600;
+  function animate(ts) {
+    if (!start) start = ts;
+    progress = Math.min(ease((ts - start) / dur), 1);
+    draw(progress);
+    if (progress < 1) requestAnimationFrame(animate);
+    else {
+      // Gentle live pulse
+      setInterval(() => {
+        data = genData(60);
+        draw(1);
+      }, 3800);
+    }
+  }
+
+  // Observe hero chart to trigger on scroll
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) { requestAnimationFrame(animate); obs.disconnect(); }
+  }, { threshold: 0.3 });
+  obs.observe(canvas);
+
+  // Chip switcher
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      data = genData(60);
+      start = null; progress = 0;
+      requestAnimationFrame(animate);
+    });
+  });
+})();
+
+// ── TICKER ──
+const tickers = [
+  {sym:'AAPL', price:'213.42', chg:'+1.2%', up:true},
+  {sym:'MSFT', price:'432.17', chg:'+0.8%', up:true},
+  {sym:'GOOGL',price:'191.55', chg:'-0.3%', up:false},
+  {sym:'BRK.B',price:'445.30', chg:'+0.5%', up:true},
+  {sym:'VTI',  price:'254.88', chg:'+0.9%', up:true},
+  {sym:'BND',  price:'73.14',  chg:'-0.1%', up:false},
+  {sym:'GLD',  price:'224.60', chg:'+1.4%', up:true},
+  {sym:'SPY',  price:'547.21', chg:'+0.7%', up:true},
+  {sym:'QQQ',  price:'481.33', chg:'+1.1%', up:true},
+  {sym:'AGG',  price:'95.44',  chg:'+0.0%', up:true},
+];
+const track = document.getElementById('tickerTrack');
+const build = () => tickers.map(t =>
+  `<div class="ticker-item">
+    <span class="ticker-sym">${t.sym}</span>
+    <span class="ticker-price">${t.price}</span>
+    <span class="${t.up ? 'ticker-up' : 'ticker-dn'}">${t.chg}</span>
+  </div>`).join('');
+track.innerHTML = build() + build(); // doubled for seamless loop
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const revObs = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => revObs.observe(el));
+</script>
+</body>
+</html>
